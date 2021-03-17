@@ -9,4 +9,23 @@ Gar nicht! Ist nicht vorgesehen und würde m.M. auch keinen Sinn ergeben.
 Beim BWM ist es wichtig, dass er ein True oder False liefert. Als Workaround müsste man separates Script erstellen, welches einen Datenpunkt auf true und false setzt, welchen man wiederum in dieses Script verwenden kann
 
 ### Kann ich das Licht auch mit nur einem einzelnen Taster ein- und ausschalten?
-Aktuell geht das Leider noch nicht
+Aktuell geht das Leider noch nicht direkt. Abhilfe könnte der Workaround mit Hilfe eines separaten Scripts sein.<br>
+Beispiel:<br>
+
+`
+// Mit Taster das Licht nach Zeitplan schalten
+on({id: 'hm-rpc.1.00171A499D4685.15.PRESS_SHORT', ack: true}, async function (obj) {
+  setState("javascript.0.Lichtersteuerung.Schlafzimmer.MotionOnOff", (getState("javascript.0.Lichtersteuerung.Schlafzimmer.MotionOnOff").val ? false : true), true);
+});
+`
+
+`
+// Mit Taster das Licht mit Default Werten schalten
+on({id: 'hm-rpc.1.00171A499D4685.15.PRESS_SHORT', ack: true}, async function (obj) {
+  if (getState("javascript.0.Lichtersteuerung.Schlafzimmer.GroupInfo.LightState").val) {
+    setState("javascript.0.Lichtersteuerung.Schlafzimmer.LightOff", true, true);
+  } else {
+    setState("javascript.0.Lichtersteuerung.Schlafzimmer.LightOn", true, true);
+  }
+});
+`
